@@ -2,7 +2,9 @@ from collections.abc import Iterator
 
 from classrooms.classroom import Classroom
 from classrooms.errors import (
-    DuplicateIdError, ItemNotFoundError, NotEnoughToUndoError
+    DuplicateIdError,
+    ItemNotFoundError,
+    NotEnoughToUndoError,
 )
 
 

@@ -5,8 +5,10 @@ from pathlib import Path
 from classrooms.catalog import Catalog
 from classrooms.classroom import Classroom
 from classrooms.errors import (
-    CorruptedFileError, DuplicateIdError,
-    InvalidAudienceError, UnsupportedVersionError,
+    CorruptedFileError,
+    DuplicateIdError,
+    InvalidAudienceError,
+    UnsupportedVersionError,
 )
 
 FORMAT_VERSION = 2

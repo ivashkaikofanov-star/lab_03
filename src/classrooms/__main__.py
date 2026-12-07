@@ -1,7 +1,7 @@
 from classrooms.catalog import Catalog
 from classrooms.classroom import Classroom
-from classrooms.storage import load_catalog, save_catalog
 from classrooms.errors import CatalogError
+from classrooms.storage import load_catalog, save_catalog
 
 DATA_FILE = "catalog.json"
 
