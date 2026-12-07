@@ -118,10 +118,12 @@ def _handle_save(catalog: Catalog) -> None:
 
 def main() -> None:
     """Запускает интерактивное меню каталога аудиторий."""
+    load_failed = False
     try:
         catalog = load_catalog(DATA_FILE)
     except CatalogError as error:
         print(f"Ошибка загрузки: {error}")
+        load_failed = True
         catalog = Catalog()
     while True:
         print()
@@ -161,8 +163,11 @@ def main() -> None:
             _handle_save(catalog)
         else:
             print("Неизвестная команда")
-    save_catalog(catalog, DATA_FILE)
-    print("Каталог сохранён")
+    if load_failed:
+        print("Сохранение отменено: файл не был загружен")
+    else:
+        save_catalog(catalog, DATA_FILE)
+        print("Каталог сохранён")
 
 
 if __name__ == "__main__":

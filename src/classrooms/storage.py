@@ -79,6 +79,8 @@ def _migrate(version: int, items: list[dict]) -> list[dict]:
         )
     if version == 1:
         for item in items:
+            if not isinstance(item, dict):
+                raise CorruptedFileError("Элемент items должен быть словарём")
             item["occupied_slots"] = []
     return items
 
@@ -105,9 +107,11 @@ def load_catalog(path: str | Path) -> Catalog:
     items = _migrate(version, items)
     temp = Catalog()
     for raw in items:
+        if not isinstance(raw, dict):
+            raise CorruptedFileError("Элемент items должен быть словарём")
         try:
             raw["occupied_slots"] = tuple(
-                tuple(pair) for pair in raw["occupied_slots"]
+                tuple(pair) for pair in raw.get("occupied_slots", [])
             )
             audience = Classroom(**raw)
             temp.add(audience)
