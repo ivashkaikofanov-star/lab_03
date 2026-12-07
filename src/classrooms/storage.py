@@ -107,8 +107,8 @@ def load_catalog(path: str | Path) -> Catalog:
             raw["occupied_slots"] = tuple(
                 tuple(pair) for pair in raw["occupied_slots"]
             )
-            room = Classroom(**raw)
-            temp.add(room)
+            audience = Classroom(**raw)
+            temp.add(audience)
         except (
             InvalidAudienceError, DuplicateIdError, TypeError, KeyError
         ) as error:
