@@ -1,8 +1,8 @@
 from collections.abc import Iterator
 
 from classrooms.classroom import Classroom
-from classrooms.errors import(
-    DuplicateIdError, ItemNotFoundError, NothingToUndoError
+from classrooms.errors import (
+    DuplicateIdError, ItemNotFoundError, NotEnoughToUndoError
 )
 
 
@@ -16,10 +16,12 @@ class Catalog:
             _items: Хранилище аудиторий.
             _category_index: Индекс по категориям.
             _undo_stack: Стек операций для отмены.
+            _history: Журнал всех изменений каталога.
         """
         self._items: dict[str, Classroom] = {}
         self._category_index: dict[str, set[str]] = {}
         self._undo_stack: list[tuple[str, Classroom]] = []
+        self._history: list[tuple[str, Classroom]] = []
 
     def add(self, item: Classroom) -> None:
         """Добавляет аудиторию в каталог.
@@ -33,6 +35,7 @@ class Catalog:
             raise DuplicateIdError(f"Аудитория с ID {item.id} уже существует")
         self._items[item.id] = item
         self._undo_stack.append(("add", item))
+        self._history.append(("add", item))
         self._category_index.setdefault(
             item.category.lower(), set()
         ).add(item.id)
@@ -66,6 +69,7 @@ class Catalog:
         item = self._items[item_id]
         category = item.category.lower()
         self._undo_stack.append(("remove", item))
+        self._history.append(("remove", item))
         self._category_index[category].discard(item_id)
         if not self._category_index[category]:
             del self._category_index[category]
@@ -117,10 +121,10 @@ class Catalog:
         """Отменяет последнюю операцию добавления или удаления.
 
         Raises:
-            NothingToUndoError: Если стек операций пуст.
+            NotEnoughToUndoError: Если стек операций пуст.
         """
         if not self._undo_stack:
-            raise NothingToUndoError("Нет операций для отмены")
+            raise NotEnoughToUndoError("Нет операций для отмены")
         operation, item = self._undo_stack.pop()
         if operation == "add":
             self._items.pop(item.id)
@@ -128,15 +132,38 @@ class Catalog:
             self._category_index[category].discard(item.id)
             if not self._category_index[category]:
                 del self._category_index[category]
+            self._history.append(("undo_add", item))
         elif operation == "remove":
             self._items[item.id] = item
             self._category_index.setdefault(
                 item.category.lower(), set()
             ).add(item.id)
+            self._history.append(("undo_remove", item))
 
+    def history(self) -> list[tuple[str, Classroom]]:
+        """Возвращает копию истории изменений каталога.
 
+        Returns:
+            Список записей (операция, аудитория).
+        """
+        return list(self._history)
 
+    def revert(self, n: int = 1) -> None:
+        """Отменяет последние n операций.
 
+        Если операций меньше, чем n, отмена не выполняется.
 
+        Args:
+            n: Количество операций для отмены (по умолчанию 1).
 
-
+        Raises:
+            NotEnoughToUndoError: Если в стеке меньше n операций.
+        """
+        cnt = len(self._undo_stack)
+        if cnt < n:
+            raise NotEnoughToUndoError(
+                "Недостаточно операций для отмены, "
+                f"сейчас операций в стеке: {cnt}"
+            )
+        for _ in range(n):
+            self.undo()
