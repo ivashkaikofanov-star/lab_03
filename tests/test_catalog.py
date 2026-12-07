@@ -5,7 +5,9 @@ import pytest
 from classrooms.catalog import Catalog
 from classrooms.classroom import Classroom
 from classrooms.errors import (
-    DuplicateIdError, ItemNotFoundError, NotEnoughToUndoError,
+    DuplicateIdError,
+    ItemNotFoundError,
+    NotEnoughToUndoError,
 )
 
 
