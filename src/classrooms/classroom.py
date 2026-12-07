@@ -17,7 +17,7 @@ class Classroom:
         departament: Кафедра-владелец аудитории.
         year: Год постройки или последнего ремонта.
         occupied_slots: Занятые слоты времени в формате
-        ((начало, конец), ...). По умолчанию пустой кортеж.
+            ((начало, конец), ...). По умолчанию пустой кортеж.
 
     Raises:
         InvalidAudienceError: Если нарушены инварианты полей.
@@ -68,7 +68,7 @@ class Classroom:
                 "отсутствует или задано неверно"
             )
         if (
-            not isinstance(self.departament, str) or 
+            not isinstance(self.departament, str) or
             not self.departament.strip()
         ):
             raise InvalidAudienceError(
@@ -100,7 +100,3 @@ class Classroom:
                     f"Некорректный слот занятости у аудитории {self.id} "
                     f": {slot}"
                 )
-
-
-
-

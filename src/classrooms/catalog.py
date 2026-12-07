@@ -30,6 +30,7 @@ class Catalog:
 
         Args:
             item: Аудитория для добавления.
+
         Raises:
             DuplicateIdError: Если аудитория с таким ID уже есть.
         """
@@ -117,13 +118,13 @@ class Catalog:
         Args:
             query: Запрос пользователя (регистр не учитывается и запрос
                 должен содержать полное название категории).
-                
+
         Returns:
             Список аудиторий с такой категорией.
         """
         query_lower = query.lower()
         ids = self._category_index.get(query_lower, set())
-        return [self._items[item_id] for item_id in ids]
+        return [self._items[item_id] for item_id in sorted(ids)]
 
     def undo(self) -> None:
         """Отменяет последнюю операцию добавления или удаления.
@@ -166,7 +167,10 @@ class Catalog:
 
         Raises:
             NotEnoughToUndoError: Если в стеке меньше n операций.
+            ValueError: Если операций меньше нуля.
         """
+        if n < 0:
+            raise ValueError("Количество операций не может быть меньше нуля")
         cnt = len(self._undo_stack)
         if cnt < n:
             raise NotEnoughToUndoError(

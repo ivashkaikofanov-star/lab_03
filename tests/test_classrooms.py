@@ -73,7 +73,7 @@ def test_zero_capacity_raises() -> None:
     with pytest.raises(InvalidAudienceError):
         _make_audience(capacity=0)
     with pytest.raises(InvalidAudienceError):
-            _make_audience(capacity=-5)
+        _make_audience(capacity=-5)
 
 
 def test_bool_capacity_raises() -> None:
@@ -81,7 +81,8 @@ def test_bool_capacity_raises() -> None:
     with pytest.raises(InvalidAudienceError):
         _make_audience(capacity=True)
     with pytest.raises(InvalidAudienceError):
-            _make_audience(capacity="52")
+        _make_audience(capacity="52")
+
 
 def test_zero_year_raises() -> None:
     """Год меньше единицы не принимается."""

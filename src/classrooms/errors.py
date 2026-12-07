@@ -6,7 +6,7 @@ class CatalogError(Exception):
 
 
 class InvalidAudienceError(CatalogError):
-    """Внесение Некорректных данных об аудитории."""
+    """Внесение некорректных данных об аудитории."""
 
 
 class DuplicateIdError(CatalogError):
@@ -27,9 +27,3 @@ class CorruptedFileError(CatalogError):
 
 class NotEnoughToUndoError(CatalogError):
     """Ошибка: не хватает операций для отмены."""
-
-
-
-
-
-

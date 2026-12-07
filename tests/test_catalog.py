@@ -176,3 +176,11 @@ def test_history_returns_copy() -> None:
     snapshot = catalog.history()
     snapshot.clear()
     assert len(catalog.history()) == 1
+
+
+def test_revert_negative_raises() -> None:
+    """revert с отрицательным n падает."""
+    catalog = Catalog()
+    catalog.add(_make_audience(item_id="N-1"))
+    with pytest.raises(ValueError):
+        catalog.revert(-5)

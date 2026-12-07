@@ -16,8 +16,12 @@ def _handle_add(catalog: Catalog) -> None:
             year=int(input("Год: ")),
             departament=input("Кафедра: ").strip(),
             capacity=int(input("Вместимость: ")),
-            has_projector=input("Проектор (YES/NO): ").strip().lower() == "yes",
-            has_blackboard=input("Доска (YES/NO): ").strip().lower() == "yes",
+            has_projector= (
+                input("Проектор (YES/NO): ").strip().lower() == "yes"
+            ),
+            has_blackboard= (
+                input("Доска (YES/NO): ").strip().lower() == "yes"
+            ),
         )
         catalog.add(audience)
         print(f"Аудитория {audience.id} добавлена")
