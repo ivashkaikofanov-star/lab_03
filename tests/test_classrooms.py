@@ -91,11 +91,6 @@ def test_zero_year_raises() -> None:
         _make_audience(year=-67)
 
 
-def test_negative_year_raises() -> None:
-    """Отрицательный год не принимается."""
-
-
-
 def test_bool_year_raises() -> None:
     """year, заданный bool, не принимается."""
     with pytest.raises(InvalidAudienceError):
