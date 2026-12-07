@@ -3,7 +3,7 @@ from classrooms.errors import InvalidAudienceError
 
 
 @dataclass(frozen=True)
-class Classrooms:
+class Classroom:
     """Учебная аудитория.
 
     Args:
