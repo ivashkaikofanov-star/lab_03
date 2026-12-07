@@ -1,16 +1,25 @@
 from collections.abc import Iterator
 
 from classrooms.classroom import Classroom
-from classrooms.errors import DuplicateIdError, ItemNotFoundError
+from classrooms.errors import(
+    DuplicateIdError, ItemNotFoundError, NothingToUndoError
+)
 
 
 class Catalog:
     """Каталог учебных аудиторий."""
 
     def __init__(self) -> None:
-        """Создаёт пустой каталог."""
+        """Создаёт пустой каталог.
+
+        Инициализирует внутренние структуры:
+            _items: Хранилище аудиторий.
+            _category_index: Индекс по категориям.
+            _undo_stack: Стек операций для отмены.
+        """
         self._items: dict[str, Classroom] = {}
         self._category_index: dict[str, set[str]] = {}
+        self._undo_stack: list[tuple[str, Classroom]] = []
 
     def add(self, item: Classroom) -> None:
         """Добавляет аудиторию в каталог.
@@ -23,6 +32,7 @@ class Catalog:
         if item.id in self._items:
             raise DuplicateIdError(f"Аудитория с ID {item.id} уже существует")
         self._items[item.id] = item
+        self._undo_stack.append(("add", item))
         self._category_index.setdefault(
             item.category.lower(), set()
         ).add(item.id)
@@ -55,6 +65,7 @@ class Catalog:
             raise ItemNotFoundError(f"Аудитория с ID {item_id} не найдена")
         item = self._items[item_id]
         category = item.category.lower()
+        self._undo_stack.append(("remove", item))
         self._category_index[category].discard(item_id)
         if not self._category_index[category]:
             del self._category_index[category]
@@ -102,6 +113,26 @@ class Catalog:
         ids = self._category_index.get(query_lower, set())
         return [self._items[item_id] for item_id in ids]
 
+    def undo(self) -> None:
+        """Отменяет последнюю операцию добавления или удаления.
+
+        Raises:
+            NothingToUndoError: Если стек операций пуст.
+        """
+        if not self._undo_stack:
+            raise NothingToUndoError("Нет операций для отмены")
+        operation, item = self._undo_stack.pop()
+        if operation == "add":
+            self._items.pop(item.id)
+            category = item.category.lower()
+            self._category_index[category].discard(item.id)
+            if not self._category_index[category]:
+                del self._category_index[category]
+        elif operation == "remove":
+            self._items[item.id] = item
+            self._category_index.setdefault(
+                item.category.lower(), set()
+            ).add(item.id)
 
 
 

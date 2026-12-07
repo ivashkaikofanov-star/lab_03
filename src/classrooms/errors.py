@@ -25,6 +25,11 @@ class CorruptedFileError(CatalogError):
     """Файл JSON повреждён или имеет некорректную структуру."""
 
 
+class NothingToUndoError(CatalogError):
+    """Ошибка: нет операций для отмены."""
+    
+
+
 
 
 
